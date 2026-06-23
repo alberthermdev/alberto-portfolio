@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, CodeXml, Globe } from "lucide-react";
@@ -10,6 +11,11 @@ import { HeroScene } from "@/presentation/components/ui/hero-scene";
 
 export function Hero() {
   const { t } = useLocale();
+  const [rotation, setRotation] = useState(0);
+
+  function handleFlip() {
+    setRotation((prev) => prev + 720);
+  }
 
   const stagger = {
     hidden: { opacity: 0 },
@@ -47,17 +53,27 @@ export function Hero() {
             variants={fadeUp}
             className="relative flex justify-center"
           >
-            <div className="relative size-24 sm:size-28 md:size-32">
+            <div
+              className="relative size-24 sm:size-28 md:size-32"
+              style={{ perspective: 600 }}
+            >
               <HeroScene />
-              <div className="absolute inset-0 overflow-hidden rounded-full border-2 border-neutral-700">
-                <Image
-                  src="/profile.jpg"
-                  alt={t.hero.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 96px, (max-width: 768px) 112px, 128px"
-                />
-              </div>
+              <motion.div
+                className="absolute inset-0 cursor-pointer"
+                animate={{ rotateY: rotation }}
+                transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
+                onClick={handleFlip}
+              >
+                <div className="absolute inset-0 overflow-hidden rounded-full border-2 border-neutral-700">
+                  <Image
+                    src="/profile.jpg"
+                    alt={t.hero.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 96px, (max-width: 768px) 112px, 128px"
+                  />
+                </div>
+              </motion.div>
             </div>
           </motion.div>
 
