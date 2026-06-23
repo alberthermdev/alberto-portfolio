@@ -1,0 +1,26 @@
+import type { Skill } from "@/domain/types";
+
+export const skillsData: Skill[] = [
+  { name: "React", level: 92, category: "Frontend" },
+  { name: "React Native", level: 88, category: "Frontend" },
+  { name: "Next.js", level: 80, category: "Frontend" },
+  { name: "TypeScript", level: 90, category: "Frontend" },
+  { name: "JavaScript (ES6+)", level: 92, category: "Frontend" },
+  { name: "Tailwind CSS", level: 85, category: "Frontend" },
+  { name: "Styled Components", level: 80, category: "Frontend" },
+  { name: "HTML5 / CSS3", level: 90, category: "Frontend" },
+  { name: "Redux Toolkit", level: 85, category: "Frontend" },
+  { name: "Zustand", level: 75, category: "Frontend" },
+  { name: "React Context", level: 85, category: "Frontend" },
+  { name: "GraphQL", level: 70, category: "Frontend" },
+  { name: "Git", level: 90, category: "Herramientas" },
+  { name: "Jest", level: 85, category: "Herramientas" },
+  { name: "React Testing Library", level: 80, category: "Herramientas" },
+  { name: "Docker", level: 70, category: "Herramientas" },
+  { name: "Figma", level: 75, category: "Herramientas" },
+  { name: "ESLint / Prettier", level: 85, category: "Herramientas" },
+  { name: "SonarCloud", level: 75, category: "Herramientas" },
+  { name: "Bitrise (CI/CD)", level: 78, category: "Herramientas" },
+  { name: "Firebase", level: 75, category: "Herramientas" },
+  { name: "Axios", level: 85, category: "Herramientas" },
+];
