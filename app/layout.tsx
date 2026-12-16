@@ -1,16 +1,25 @@
-import type { Metadata } from "next";
-import { Fira_Code } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { LocaleProvider } from "@/shared/i18n";
-import { ThemeProvider } from "@/shared/theme";
+import { ThemeProvider, themeInitScript } from "@/shared/theme";
+import { SITE } from "@/shared/constants";
 import "./globals.css";
 
-const firaCode = Fira_Code({
+// Fira Code, self-hosted (variable weight 300–700). Same typeface as before,
+// served from the app instead of Google Fonts.
+const firaCode = localFont({
   variable: "--font-fira-code",
-  subsets: ["latin"],
   display: "swap",
+  weight: "300 700",
+  src: "../node_modules/@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: "Alberto Hermosillo | Senior Frontend Engineer",
     template: "%s | Alberto Hermosillo",
@@ -57,8 +66,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={firaCode.variable} suppressHydrationWarning>
-      <body className="bg-background text-foreground antialiased">
+    <html lang="en" className={firaCode.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
         <LocaleProvider>
           <ThemeProvider>{children}</ThemeProvider>
         </LocaleProvider>

@@ -24,13 +24,13 @@ export const en: Dictionary = {
   },
   nav: [
     { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    status: "Open to opportunities",
+    status: "Open to Senior Frontend roles",
     name: "Alberto Hermosillo",
     title: "Senior Frontend Engineer",
     description:
@@ -43,11 +43,28 @@ export const en: Dictionary = {
   },
   about: {
     title: "About me",
+    statement:
+      "Frontend engineer focused on product quality: fast, accessible and maintainable interfaces for web and mobile.",
     paragraphs: [
       "I'm a Frontend Engineer with 5+ years of experience shipping production web and mobile products with React, Next.js, TypeScript, and React Native/Expo. I care about component architecture, design systems, performance, and testing — the things that keep a product fast to change and pleasant to use.",
       "I've worked across fintech (Spin by OXXO, used by millions in Mexico), CRM, construction-tech, and oil & gas, collaborating with product, design, and backend teams. On the server side I work with Node.js, Laravel, PostgreSQL, and Firebase, so I can own features end to end.",
       "I use AI-assisted engineering every day — Cursor, Claude Code, Codex, the OpenAI API, agents, and MCP — to move faster on scaffolding, refactors, and tests while keeping code review and quality standards high. I prefer clean, testable code over clever abstractions.",
     ],
+    facts: [
+      {
+        value: "5+",
+        label: "years shipping to production",
+      },
+      {
+        value: "4",
+        label: "companies, from fintech to oil & gas",
+      },
+      {
+        value: "Web + mobile",
+        label: "React, Next.js and React Native",
+      },
+    ],
+    photoHint: "Click the photo to flip it",
   },
   skills: {
     title: "Skills",
@@ -58,6 +75,8 @@ export const en: Dictionary = {
       ai: "AI-Assisted Development",
       tools: "Testing, CI/CD & Tools",
     },
+    legendCore: "Daily use",
+    legendOther: "Working knowledge",
   },
   projects: {
     title: "Projects",
@@ -67,6 +86,8 @@ export const en: Dictionary = {
     result: "Result",
     architecture: "Architecture",
     learnings: "Learnings",
+    viewCase: "Read case study",
+    closeCase: "Close case study",
     items: [
       {
         id: "plan2040",
@@ -168,7 +189,7 @@ export const en: Dictionary = {
         id: "exp-1",
         company: "Exagono Software",
         role: "Frontend Engineer · React · TypeScript",
-        startDate: "2025-01",
+        startDate: "2025-06",
         endDate: null,
         technologies: [
           "React",
@@ -192,7 +213,7 @@ export const en: Dictionary = {
         company: "Spin by OXXO (FEMSA)",
         role: "Frontend Engineer · React Native",
         startDate: "2023-07",
-        endDate: "2024-12",
+        endDate: "2025-05",
         technologies: [
           "React Native",
           "TypeScript",
@@ -308,14 +329,18 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Contact",
+    headline: "Hiring a frontend engineer?",
     description:
-      "Looking for a frontend engineer who ships web and mobile products end to end, with an AI-assisted workflow? Let's talk.",
+      "I'm open to full-time Senior Frontend or Software Engineer (Frontend) roles, remote or hybrid. Happy to talk about your team, your product and the stack.",
     emailLabel: "Email",
     emailDesc: "Reply within 24h",
     githubLabel: "GitHub",
     githubDesc: "Code and projects",
     linkedinLabel: "LinkedIn",
     linkedinDesc: "Professional journey",
+    copyEmail: "Copy email",
+    copied: "Email copied",
+    writeEmail: "Send me an email",
   },
   footer: {
     copyright: "All rights reserved.",

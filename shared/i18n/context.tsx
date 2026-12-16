@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
   useCallback,
+  useEffect,
   type ReactNode,
 } from "react";
 import { type Locale, defaultLocale, locales } from "./config";
@@ -19,19 +20,34 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-function getInitialLocale(): Locale {
-  if (typeof window === "undefined") return defaultLocale;
+function readStoredLocale(): Locale | null {
   try {
     const stored = localStorage.getItem("locale");
     if (stored && (locales as readonly string[]).includes(stored)) {
       return stored as Locale;
     }
+    const browser = navigator.language.slice(0, 2);
+    if ((locales as readonly string[]).includes(browser)) {
+      return browser as Locale;
+    }
   } catch {}
-  return defaultLocale;
+  return null;
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+  // Render the default locale on the server and on first paint to avoid a
+  // hydration mismatch, then switch to the stored/browser locale.
+  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+
+  useEffect(() => {
+    const stored = readStoredLocale();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync after hydration
+    if (stored) setLocaleState(stored);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);

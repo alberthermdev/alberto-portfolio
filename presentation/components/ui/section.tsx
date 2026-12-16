@@ -1,67 +1,37 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
-import { AmbientScene } from "@/presentation/components/ui/scenes/ambient-scene";
-import type { SceneVariant } from "@/presentation/components/ui/scenes/ambient-scene";
 
 interface SectionProps {
-  id?: string;
-  title?: string;
-  subtitle?: string;
+  id: string;
+  title: string;
   children: ReactNode;
   className?: string;
-  ambient?: SceneVariant;
 }
 
-export function Section({
-  id,
-  title,
-  subtitle,
-  children,
-  className,
-  ambient,
-}: SectionProps) {
+/**
+ * Content section of the right column. On small screens the title sticks
+ * to the top while you read the section; on desktop the sidebar nav does
+ * that job, so the title is only exposed to assistive tech.
+ */
+export function Section({ id, title, children, className }: SectionProps) {
   return (
     <section
       id={id}
-      className={cn("relative py-16 md:py-24 lg:py-32", className)}
-    >
-      {ambient && <AmbientScene variant={ambient} />}
-      <div className="relative mx-auto max-w-6xl px-6">
-        {title && (
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-100 md:text-4xl">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-3 max-w-2xl text-lg text-neutral-500">
-                {subtitle}
-              </p>
-            )}
-          </div>
-        )}
-        {children}
-      </div>
-    </section>
-  );
-}
-
-export function SectionHeading({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className="mb-16">
-      <h2 className="text-3xl font-bold tracking-tight text-neutral-100 md:text-4xl">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-3 max-w-2xl text-lg text-neutral-500">{subtitle}</p>
+      aria-labelledby={`${id}-title`}
+      className={cn(
+        "mb-24 scroll-mt-16 md:mb-32 lg:mb-36 lg:scroll-mt-24",
+        className,
       )}
-    </div>
+    >
+      <div className="sticky top-0 z-20 -mx-6 mb-6 bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] px-6 py-4 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2
+          id={`${id}-title`}
+          className="text-sm font-bold tracking-wide text-ink"
+        >
+          {title}
+        </h2>
+      </div>
+      {children}
+    </section>
   );
 }

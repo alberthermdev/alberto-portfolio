@@ -24,13 +24,13 @@ export const es: Dictionary = {
   },
   nav: [
     { label: "Sobre mí", href: "#about" },
-    { label: "Tecnologías", href: "#skills" },
-    { label: "Proyectos", href: "#projects" },
     { label: "Experiencia", href: "#experience" },
+    { label: "Proyectos", href: "#projects" },
+    { label: "Tecnologías", href: "#skills" },
     { label: "Contacto", href: "#contact" },
   ],
   hero: {
-    status: "Abierto a oportunidades",
+    status: "Disponible para roles Senior Frontend",
     name: "Alberto Hermosillo",
     title: "Ingeniero Frontend Senior",
     description:
@@ -43,11 +43,28 @@ export const es: Dictionary = {
   },
   about: {
     title: "Sobre mí",
+    statement:
+      "Ingeniero frontend enfocado en la calidad del producto: interfaces rápidas, accesibles y mantenibles para web y mobile.",
     paragraphs: [
       "Soy Ingeniero Frontend con más de 5 años de experiencia entregando productos web y móviles en producción con React, Next.js, TypeScript y React Native/Expo. Me importan la arquitectura de componentes, los design systems, el rendimiento y las pruebas: lo que mantiene un producto fácil de cambiar y agradable de usar.",
       "He trabajado en fintech (Spin by OXXO, usada por millones de personas en México), CRM, construction-tech y oil & gas, colaborando con equipos de producto, diseño y backend. Del lado del servidor trabajo con Node.js, Laravel, PostgreSQL y Firebase, lo que me permite llevar features de punta a punta.",
       "Uso ingeniería asistida por IA todos los días —Cursor, Claude Code, Codex, OpenAI API, agentes y MCP— para avanzar más rápido en scaffolding, refactors y pruebas, sin bajar los estándares de code review y calidad. Prefiero código limpio y fácil de probar sobre abstracciones innecesarias.",
     ],
+    facts: [
+      {
+        value: "5+",
+        label: "años entregando a producción",
+      },
+      {
+        value: "4",
+        label: "empresas, de fintech a oil & gas",
+      },
+      {
+        value: "Web + mobile",
+        label: "React, Next.js y React Native",
+      },
+    ],
+    photoHint: "Haz clic en la foto para girarla",
   },
   skills: {
     title: "Tecnologías",
@@ -58,6 +75,8 @@ export const es: Dictionary = {
       ai: "Desarrollo asistido por IA",
       tools: "Testing, CI/CD y Herramientas",
     },
+    legendCore: "Uso diario",
+    legendOther: "Experiencia práctica",
   },
   projects: {
     title: "Proyectos",
@@ -67,6 +86,8 @@ export const es: Dictionary = {
     result: "Resultado",
     architecture: "Arquitectura",
     learnings: "Aprendizajes",
+    viewCase: "Ver caso de estudio",
+    closeCase: "Cerrar caso de estudio",
     items: [
       {
         id: "plan2040",
@@ -168,7 +189,7 @@ export const es: Dictionary = {
         id: "exp-1",
         company: "Exagono Software",
         role: "Ingeniero Frontend · React · TypeScript",
-        startDate: "2025-01",
+        startDate: "2025-06",
         endDate: null,
         technologies: [
           "React",
@@ -192,7 +213,7 @@ export const es: Dictionary = {
         company: "Spin by OXXO (FEMSA)",
         role: "Ingeniero Frontend · React Native",
         startDate: "2023-07",
-        endDate: "2024-12",
+        endDate: "2025-05",
         technologies: [
           "React Native",
           "TypeScript",
@@ -308,14 +329,18 @@ export const es: Dictionary = {
   },
   contact: {
     title: "Contacto",
+    headline: "¿Buscas un ingeniero frontend?",
     description:
-      "¿Buscas un ingeniero frontend que entregue productos web y móviles de punta a punta, con un flujo asistido por IA? Hablemos.",
+      "Estoy abierto a posiciones de tiempo completo como Senior Frontend o Software Engineer (Frontend), remoto o híbrido. Con gusto platicamos sobre tu equipo, tu producto y el stack.",
     emailLabel: "Email",
     emailDesc: "Respuesta en 24h",
     githubLabel: "GitHub",
     githubDesc: "Código y proyectos",
     linkedinLabel: "LinkedIn",
     linkedinDesc: "Trayectoria profesional",
+    copyEmail: "Copiar email",
+    copied: "Email copiado",
+    writeEmail: "Enviarme un email",
   },
   footer: {
     copyright: "Todos los derechos reservados.",

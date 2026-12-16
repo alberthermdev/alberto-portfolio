@@ -1,27 +1,34 @@
 "use client";
 
-import {
-  useLocale,
-  locales,
-  localeLabels,
-  localeFullNames,
-} from "@/shared/i18n";
-import { Globe } from "lucide-react";
+import { useLocale, locales, localeFullNames } from "@/shared/i18n";
+import { cn } from "@/shared/utils/cn";
 
+/** Two-option segmented switch: the current language is always visible. */
 export function LocaleSwitcher() {
   const { locale, setLocale } = useLocale();
 
-  const nextLocale = locales.find((l) => l !== locale)!;
-
   return (
-    <button
-      onClick={() => setLocale(nextLocale)}
-      className="flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-300"
-      aria-label={`Switch language to ${localeFullNames[nextLocale]}`}
-      title={localeFullNames[nextLocale]}
+    <div
+      role="group"
+      aria-label="Language"
+      className="flex h-8 items-center rounded-md border border-line p-0.5 text-xs font-medium"
     >
-      <Globe size={14} />
-      <span>{localeLabels[locale]}</span>
-    </button>
+      {locales.map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLocale(l)}
+          aria-pressed={locale === l}
+          title={localeFullNames[l]}
+          className={cn(
+            "h-full rounded px-2 uppercase transition-colors",
+            locale === l ? "bg-hover text-ink" : "text-muted hover:text-ink",
+          )}
+        >
+          <span aria-hidden>{l}</span>
+          <span className="sr-only">{localeFullNames[l]}</span>
+        </button>
+      ))}
+    </div>
   );
 }

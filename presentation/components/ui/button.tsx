@@ -1,15 +1,14 @@
 "use client";
 
 import type {
-  ButtonHTMLAttributes,
   AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
   ReactNode,
 } from "react";
 import { cn } from "@/shared/utils/cn";
 
 interface ButtonSharedProps {
-  variant?: "primary" | "secondary" | "ghost" | "outline";
-  size?: "sm" | "md" | "lg";
+  variant?: "primary" | "secondary" | "ghost";
   icon?: ReactNode;
   className?: string;
   children?: ReactNode;
@@ -20,37 +19,35 @@ type ButtonProps = ButtonSharedProps & {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "href"> &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "type">;
 
-const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:pointer-events-none disabled:opacity-50";
+const base =
+  "inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-[background-color,color,opacity,transform] duration-500 ease-[cubic-bezier(0.44,0,0.56,1)] disabled:pointer-events-none disabled:opacity-50";
 
-const variants: Record<string, string> = {
-  primary:
-    "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] active:scale-[0.98]",
+const variants = {
+  primary: "bg-ink text-on-ink hover:opacity-85 active:scale-[0.98]",
   secondary:
-    "bg-neutral-800 text-neutral-100 hover:bg-neutral-700 border border-neutral-700 active:scale-[0.98]",
-  ghost:
-    "text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 active:scale-[0.98]",
-  outline:
-    "border border-neutral-800 text-neutral-300 hover:bg-neutral-900 hover:text-neutral-100 active:scale-[0.98]",
-};
-
-const sizes: Record<string, string> = {
-  sm: "h-8 px-3 text-xs",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
-};
+    "bg-band text-ink hover:bg-[color-mix(in_oklab,var(--band)_82%,var(--ink))] active:scale-[0.98]",
+  ghost: "text-ink-soft hover:bg-hover hover:text-ink",
+} as const;
 
 export function Button({
   variant = "primary",
-  size = "md",
   icon,
   className,
   children,
   href,
   ...props
 }: ButtonProps) {
-  const classes = cn(baseStyles, variants[variant], sizes[size], className);
-
+  const classes = cn(base, variants[variant], className);
+  const content = (
+    <>
+      {icon && (
+        <span aria-hidden className="flex size-4 items-center justify-center">
+          {icon}
+        </span>
+      )}
+      {children}
+    </>
+  );
   if (href) {
     return (
       <a
@@ -58,19 +55,17 @@ export function Button({
         className={classes}
         {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
-        {icon && <span className="size-4">{icon}</span>}
-        {children}
+        {content}
       </a>
     );
   }
-
   return (
     <button
+      type="button"
       className={classes}
       {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
-      {icon && <span className="size-4">{icon}</span>}
-      {children}
+      {content}
     </button>
   );
 }
