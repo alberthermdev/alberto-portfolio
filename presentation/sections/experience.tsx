@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/shared/i18n";
 import { RESUME_URL } from "@/shared/constants";
 import { Reveal } from "@/presentation/components/motion/reveal";
@@ -74,10 +75,16 @@ export function Experience() {
       </ol>
       <a
         href={RESUME_URL[locale]}
-        download
-        className="link mt-10 inline-block font-semibold lg:ml-5"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-10 inline-flex items-center gap-1.5 font-semibold text-ink lg:ml-5"
       >
-        {t.hero.downloadCV}
+        <span className="link">{t.experience.viewResume}</span>
+        <ArrowUpRight
+          size={16}
+          aria-hidden
+          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
       </a>
     </Section>
   );

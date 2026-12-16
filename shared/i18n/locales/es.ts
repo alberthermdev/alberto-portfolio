@@ -40,6 +40,7 @@ export const es: Dictionary = {
     linkedin: "LinkedIn",
     viewProjects: "Ver proyectos",
     downloadCV: "Descargar CV",
+    contactCta: "Contáctame",
   },
   about: {
     title: "Sobre mí",
@@ -80,7 +81,7 @@ export const es: Dictionary = {
   },
   projects: {
     title: "Proyectos",
-    subtitle: "Productos reales que he construido en producción",
+    subtitle: "Productos reales en los que he contribuido en producción",
     problem: "Problema",
     solution: "Solución",
     result: "Resultado",
@@ -184,6 +185,7 @@ export const es: Dictionary = {
     title: "Experiencia",
     subtitle: "Trayectoria profesional y resultados",
     present: "Actualidad",
+    viewResume: "Ver CV completo",
     items: [
       {
         id: "exp-1",
