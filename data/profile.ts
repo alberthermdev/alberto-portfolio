@@ -2,10 +2,10 @@ import type { Profile } from "@/domain/types";
 
 export const profileData: Profile = {
   name: "Alberto Hermosillo",
-  title: "Frontend Software Engineer",
+  title: "Senior Frontend Engineer",
   description:
-    "Frontend Software Engineer with 4+ years of experience building scalable web and mobile applications using React and React Native.",
-  location: "Mazatlán, Sinaloa",
+    "Frontend Engineer with 5+ years shipping production web and mobile products with React, Next.js, TypeScript, and React Native, with full-stack and AI-assisted experience.",
+  location: "Mazatlán, Sinaloa, México",
   status: "Open to opportunities",
   email: "alberto.hermosillo.dev@gmail.com",
   social: {

@@ -7,17 +7,27 @@ import { Tag } from "@/presentation/components/ui/tag";
 import { skillsData } from "@/data/skills";
 import type { SkillCategory } from "@/domain/types";
 
-const categories: SkillCategory[] = ["Frontend", "Herramientas"];
+const categories: SkillCategory[] = [
+  "Frontend",
+  "Backend",
+  "AI",
+  "Herramientas",
+];
 
 const categoryIcons: Record<string, string> = {
   Frontend: "{ }",
+  Backend: "</>",
+  AI: "✦",
   Herramientas: "🔧",
 };
 
-const categoryKeyMap: Record<string, "frontend" | "tools"> = {
-  Frontend: "frontend",
-  Herramientas: "tools",
-};
+const categoryKeyMap: Record<string, "frontend" | "backend" | "ai" | "tools"> =
+  {
+    Frontend: "frontend",
+    Backend: "backend",
+    AI: "ai",
+    Herramientas: "tools",
+  };
 
 export function Skills() {
   const { t } = useLocale();
@@ -29,7 +39,7 @@ export function Skills() {
       subtitle={t.skills.subtitle}
       ambient="skills"
     >
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 sm:grid-cols-2">
         {categories.map((category, catIdx) => {
           const skills = skillsData.filter((s) => s.category === category);
           const catKey = categoryKeyMap[category];

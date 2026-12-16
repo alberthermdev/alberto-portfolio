@@ -12,34 +12,38 @@ const firaCode = Fira_Code({
 
 export const metadata: Metadata = {
   title: {
-    default: "Alberto Hermosillo | Frontend Software Engineer",
+    default: "Alberto Hermosillo | Senior Frontend Engineer",
     template: "%s | Alberto Hermosillo",
   },
   description:
-    "Frontend Software Engineer with 4+ years building scalable web and mobile apps with React and React Native. Portfolio and professional journey.",
+    "Senior Frontend Engineer with 5+ years shipping production web and mobile products with React, Next.js, TypeScript, and React Native. Full-stack experience with Node.js, Laravel, PostgreSQL, and Firebase, plus AI-assisted development.",
   keywords: [
     "frontend engineer",
+    "software engineer",
     "react",
-    "react native",
     "next.js",
     "typescript",
+    "react native",
+    "node.js",
+    "full-stack",
+    "ai-assisted development",
     "portfolio",
-    "mobile development",
   ],
   authors: [{ name: "Alberto Hermosillo" }],
   openGraph: {
     type: "website",
-    locale: "es_MX",
+    locale: "en_US",
+    alternateLocale: ["es_MX"],
     siteName: "Alberto Hermosillo",
-    title: "Alberto Hermosillo | Frontend Software Engineer",
+    title: "Alberto Hermosillo | Senior Frontend Engineer",
     description:
-      "Frontend Software Engineer specializing in React and React Native. Building scalable web and mobile applications.",
+      "Frontend Engineer building production web and mobile products with React, Next.js, TypeScript, and React Native — full-stack and AI-assisted.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alberto Hermosillo | Frontend Software Engineer",
+    title: "Alberto Hermosillo | Senior Frontend Engineer",
     description:
-      "Frontend Software Engineer specializing in React and React Native.",
+      "Frontend Engineer building production web and mobile products with React, Next.js, TypeScript, and React Native — full-stack and AI-assisted.",
   },
   robots: {
     index: true,

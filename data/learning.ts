@@ -2,21 +2,21 @@ import type { LearningTopic } from "@/shared/types";
 
 export const learningData: LearningTopic[] = [
   {
-    name: "React Native Reanimated",
-    description: "High-performance animations and gesture handling for mobile",
-  },
-  {
-    name: "System Design for Mobile",
+    name: "AI Agents & MCP",
     description:
-      "Scalable architecture patterns for large-scale mobile applications",
+      "Agent workflows and Model Context Protocol integrations for developer tooling",
   },
   {
-    name: "Three.js / React Three Fiber",
-    description: "Interactive 3D graphics in the browser and React Native",
-  },
-  {
-    name: "Advanced State Machines",
+    name: "Next.js App Router & Server Components",
     description:
-      "Complex state management with XState for predictable UI behavior",
+      "Server-first rendering, streaming, and caching patterns for fast web apps",
+  },
+  {
+    name: "Node.js + PostgreSQL APIs",
+    description: "Typed backends and data modeling to own features end to end",
+  },
+  {
+    name: "Frontend System Design",
+    description: "Scalable architecture for large web and mobile applications",
   },
 ];

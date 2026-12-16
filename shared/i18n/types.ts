@@ -28,6 +28,8 @@ export interface Dictionary {
     subtitle: string;
     categories: {
       frontend: string;
+      backend: string;
+      ai: string;
       tools: string;
     };
   };

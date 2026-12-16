@@ -10,7 +10,7 @@ import { Badge } from "@/presentation/components/ui/badge";
 import { HeroScene } from "@/presentation/components/ui/hero-scene";
 
 export function Hero() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [rotation, setRotation] = useState(0);
 
   function handleFlip() {
@@ -127,7 +127,7 @@ export function Hero() {
             </Button>
             <Button
               variant="outline"
-              href="/resume.pdf"
+              href={locale === "es" ? "/resume-es.pdf" : "/resume.pdf"}
               icon={<Download size={16} />}
             >
               {t.hero.downloadCV}

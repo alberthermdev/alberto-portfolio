@@ -2,22 +2,25 @@ import type { Dictionary } from "../types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Alberto Hermosillo | Frontend Software Engineer",
+    title: "Alberto Hermosillo | Senior Frontend Engineer",
     titleTemplate: "%s | Alberto Hermosillo",
     description:
-      "Frontend Software Engineer with 4+ years of experience building scalable web and mobile applications with React and React Native. Portfolio and professional journey.",
+      "Senior Frontend Engineer with 5+ years shipping production web and mobile products with React, Next.js, TypeScript, and React Native. Full-stack experience with Node.js, Laravel, PostgreSQL, and Firebase, plus AI-assisted development.",
     keywords: [
       "frontend engineer",
+      "software engineer",
       "react",
-      "react native",
       "next.js",
       "typescript",
+      "react native",
+      "node.js",
+      "full-stack",
+      "ai-assisted development",
       "portfolio",
-      "mobile development",
     ],
-    ogTitle: "Alberto Hermosillo | Frontend Software Engineer",
+    ogTitle: "Alberto Hermosillo | Senior Frontend Engineer",
     ogDescription:
-      "Frontend Software Engineer specializing in React and React Native. Building scalable web and mobile applications.",
+      "Frontend Engineer building production web and mobile products with React, Next.js, TypeScript, and React Native — full-stack and AI-assisted.",
   },
   nav: [
     { label: "About", href: "#about" },
@@ -29,10 +32,10 @@ export const en: Dictionary = {
   hero: {
     status: "Open to opportunities",
     name: "Alberto Hermosillo",
-    title: "Frontend Software Engineer",
+    title: "Senior Frontend Engineer",
     description:
-      "I build scalable web and mobile applications with React and React Native. Focused on clean architecture, testing, and performance optimization. 4+ years delivering reliable, user-centered solutions in production.",
-    location: "Mazatlán, Sinaloa",
+      "I build production web and mobile products with React, Next.js, TypeScript, and React Native, with full-stack experience in Node.js, Laravel, PostgreSQL, and Firebase and an AI-assisted workflow. 5+ years shipping for fintech, CRM, construction-tech, and oil & gas.",
+    location: "Mazatlán, Sinaloa, México",
     github: "GitHub",
     linkedin: "LinkedIn",
     viewProjects: "View projects",
@@ -41,17 +44,19 @@ export const en: Dictionary = {
   about: {
     title: "About me",
     paragraphs: [
-      "I'm a Frontend Software Engineer with 4+ years of experience building scalable web and mobile applications using React and React Native. I focus on clean architecture, testing, and performance optimization to deliver reliable, user-centered solutions in production environments.",
-      "I've worked across industries — from fintech and retail to construction — collaborating with cross-functional teams to build products adopted by thousands of active users. I believe great software emerges from understanding both the user and the system.",
-      "My approach combines solid engineering principles with pragmatic decisions. I prefer clean, testable code over over-engineering, and I'm always exploring new tools and patterns to raise the bar on quality and developer experience.",
+      "I'm a Frontend Engineer with 5+ years of experience shipping production web and mobile products with React, Next.js, TypeScript, and React Native/Expo. I care about component architecture, design systems, performance, and testing — the things that keep a product fast to change and pleasant to use.",
+      "I've worked across fintech (Spin by OXXO, used by millions in Mexico), CRM, construction-tech, and oil & gas, collaborating with product, design, and backend teams. On the server side I work with Node.js, Laravel, PostgreSQL, and Firebase, so I can own features end to end.",
+      "I use AI-assisted engineering every day — Cursor, Claude Code, Codex, the OpenAI API, agents, and MCP — to move faster on scaffolding, refactors, and tests while keeping code review and quality standards high. I prefer clean, testable code over clever abstractions.",
     ],
   },
   skills: {
     title: "Skills",
     subtitle: "Technologies and tools I use daily",
     categories: {
-      frontend: "Frontend",
-      tools: "Tools",
+      frontend: "Frontend & Mobile",
+      backend: "Backend & Data",
+      ai: "AI-Assisted Development",
+      tools: "Testing, CI/CD & Tools",
     },
   },
   projects: {
@@ -65,61 +70,61 @@ export const en: Dictionary = {
     items: [
       {
         id: "plan2040",
-        name: "Plan 2040 CRM",
+        name: "Plan 2040 CRM App",
         description:
-          "CRM and mobile application for community operations management, serving 10,000+ active users with React and React Native.",
+          "CRM platform for large-scale community and client operations, built with React and TypeScript at Exagono Software.",
         problem:
-          "Large-scale community operations needed a unified platform to manage residents, services, and communications across multiple channels.",
+          "Large-scale community and client operations needed one platform to manage relationships, services, and follow-ups without duplicated work across teams.",
         solution:
-          "Built a cross-platform CRM with React for web and React Native for mobile, implementing scalable architecture with CI/CD pipelines and optimized API integrations.",
+          "Delivered React + TypeScript modules for client-relationship and community-operations workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
         result:
-          "30% improvement in delivery speed and code reliability. 25% reduction in load times and cross-platform issues. Adopted by 10,000+ active users.",
+          "A shared UI kit of 30+ components cut duplicated frontend work by ~25%. Data-sync and API client optimizations reduced unnecessary network requests by ~20%.",
         learnings: [
-          "Cross-platform apps require shared business logic with platform-specific UI optimization",
-          "CI/CD from day one prevents integration debt in large-scale projects",
-          "API synchronization strategies are critical for offline-first mobile experiences",
+          "A shared UI kit pays off only with clear ownership, docs, and review standards",
+          "Most perceived slowness came from redundant requests, not rendering",
+          "AI-assisted coding is fastest when paired with strict linting and code reviews",
         ],
         technologies: [
           "React",
-          "React Native",
           "TypeScript",
-          "Tailwind CSS",
-          "Redux Toolkit",
-          "Firebase",
+          "Design Systems",
+          "REST APIs",
+          "ESLint",
+          "Cursor / Claude Code",
         ],
         architecture:
-          "Monorepo with shared types and business logic, React web app, React Native mobile app, REST API integration layer.",
-        links: { github: "https://github.com/alberthermdev/plan2040" },
+          "React + TypeScript web app, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
+        links: {},
         featured: true,
         year: 2025,
       },
       {
-        id: "spin-premia",
-        name: "OXXO Spin Premia",
+        id: "spin-oxxo",
+        name: "Spin by OXXO",
         description:
-          "Loyalty and rewards mobile app built with React Native and TypeScript within a scalable monorepo, serving millions of OXXO customers.",
+          "FEMSA's consumer fintech app (iOS/Android) for digital accounts, transfers, and payments, used by millions in Mexico.",
         problem:
-          "A large retail loyalty program needed a reliable, high-performance mobile app to handle millions of users with complex rewards logic and real-time transactions.",
+          "A high-traffic fintech app needed fast, reliable money-movement flows and releases that would not regress for millions of users.",
         solution:
-          "Developed core features using React Native and TypeScript in a monorepo architecture with CI/CD pipelines (Bitrise), automated testing (Jest), and static analysis (SonarCloud).",
+          "Shipped account, transfer, and payment flows with React Native and TypeScript, built reusable screen, form, and navigation patterns, and added quality gates to CI.",
         result:
-          "30% reduction in production defects. Improved rendering efficiency and startup time through optimized state management and asset loading.",
+          "~25% less repetitive UI work through reusable patterns, ~20% fewer recurring regressions with Jest + SonarCloud gates, and ~20% faster startup and rendering on high-traffic screens.",
         learnings: [
-          "Monorepo architecture enables code sharing but requires strict boundaries and tooling",
-          "Static analysis and automated testing are essential for maintaining quality at scale",
-          "Startup time optimization in React Native requires profiling native and JS layers",
+          "Quality gates in CI are cheaper than hot-fixes in fintech",
+          "Startup performance needs profiling of both the JS and native layers",
+          "Reusable form and navigation patterns keep large teams consistent",
         ],
         technologies: [
           "React Native",
           "TypeScript",
-          "Redux Toolkit",
           "Jest",
-          "Bitrise",
           "SonarCloud",
+          "Bitrise",
+          "Monorepo",
         ],
         architecture:
-          "Monorepo with shared packages, React Native app, Bitrise CI/CD, SonarCloud static analysis, REST API integration.",
-        links: { github: "https://github.com/alberthermdev/spin-premia" },
+          "Modular React Native monorepo, typed navigation and state management, Bitrise CI with Jest and SonarCloud quality gates, REST API integration.",
+        links: {},
         featured: true,
         year: 2024,
       },
@@ -127,29 +132,28 @@ export const en: Dictionary = {
         id: "ibuild-platform",
         name: "iBUILD Platform",
         description:
-          "Construction management platform with web and mobile interfaces for project tracking, payments, and team collaboration.",
+          "Construction-tech platform connecting homeowners, contractors, and suppliers with milestone-based digital payments.",
         problem:
-          "Construction teams lacked a unified platform to manage projects, track progress, process payments, and communicate across roles.",
+          "Construction projects needed one place to track progress, coordinate contractors, and release payments only when milestones were verified.",
         solution:
-          "Designed and built reusable UI components and a scalable architecture for both web and mobile, integrating third-party APIs for payments and project tracking.",
+          "Architected modular React features for projects, contractors, and milestones, and integrated project-management and digital-payment REST APIs.",
         result:
-          "20% faster development cycles and reduced maintenance costs through reusable component architecture. Cross-platform performance ensured with testing and code reviews.",
+          "15+ web workflows integrated with robust loading and error states, lower cross-module coupling, and fewer recurring defects after introducing React Testing Library and peer reviews.",
         learnings: [
-          "Reusable component libraries accelerate development but require consistent governance",
-          "Third-party API integration needs robust error handling and retry strategies",
-          "Cross-platform consistency demands disciplined testing on both platforms",
+          "Payment flows need explicit loading, error, and retry states everywhere",
+          "Module boundaries matter more than folder structure",
+          "Testing user behavior beats testing implementation details",
         ],
         technologies: [
           "React",
-          "React Native",
           "TypeScript",
-          "Tailwind CSS",
+          "REST APIs",
+          "React Testing Library",
           "Axios",
-          "Firebase",
         ],
         architecture:
-          "Shared component library, React web dashboard, React Native mobile app, REST/third-party API integration layer.",
-        links: { github: "https://github.com/alberthermdev/ibuild-platform" },
+          "Modular React web app, reusable dashboard, form, and workflow components, REST integration layer for projects and payments.",
+        links: {},
         featured: false,
         year: 2023,
       },
@@ -162,72 +166,90 @@ export const en: Dictionary = {
     items: [
       {
         id: "exp-1",
-        company: "Exágono Software, S.A. de C.V.",
-        role: "Senior Frontend Developer",
+        company: "Exagono Software",
+        role: "Frontend Engineer · React · TypeScript",
         startDate: "2025-01",
         endDate: null,
         technologies: [
           "React",
-          "React Native",
           "TypeScript",
-          "Redux Toolkit",
-          "Firebase",
-          "Tailwind CSS",
+          "Design Systems",
+          "REST APIs",
+          "ESLint",
+          "Cursor / Claude Code",
         ],
         achievements: [
-          "Develop and maintain Plan 2040's CRM and mobile applications using React and React Native, supporting large-scale community operations",
-          "Implemented scalable architecture and CI/CD workflows, improving delivery speed and code reliability by 30%",
-          "Optimized API integrations and data synchronization, reducing load times and cross-platform issues by 25%",
-          "Collaborate with product and design teams to deliver clean, user-centered interfaces adopted by 10,000+ active users",
+          "Delivered React + TypeScript modules for client-relationship and community-operations workflows in Plan 2040 CRM App",
+          "Built a shared UI kit of 30+ reusable components, cutting duplicated frontend work by ~25%",
+          "Optimized data-sync and API client layers, reducing unnecessary network requests by ~20%",
+          "Adopted AI-assisted development (Cursor, Claude Code, Codex) to speed up refactors and test writing",
         ],
         impact:
-          "Serving 10,000+ active users with a reliable, cross-platform CRM for community management.",
+          "Plan 2040 CRM App — CRM platform for large-scale community and client operations.",
       },
       {
         id: "exp-2",
-        company: "Digital@FEMSA",
-        role: "IC3 Software Engineer Mobile",
+        company: "Spin by OXXO (FEMSA)",
+        role: "Frontend Engineer · React Native",
         startDate: "2023-07",
         endDate: "2024-12",
         technologies: [
           "React Native",
           "TypeScript",
-          "Redux Toolkit",
           "Jest",
-          "Bitrise",
           "SonarCloud",
+          "Bitrise",
+          "Monorepo",
         ],
         achievements: [
-          "Developed and maintained core features of the OXXO Spin Premia app using React Native and TypeScript within a scalable monorepo architecture",
-          "Enhanced app reliability and performance by implementing CI/CD pipelines (Bitrise), automated tests (Jest), and static analysis (SonarCloud), reducing production defects by 30%",
-          "Improved rendering efficiency and startup time by optimizing state management and asset loading",
-          "Participated in Agile sprints and roadmap planning, ensuring timely delivery of high-impact releases aligned with business objectives",
+          "Shipped production account, transfer, and payment flows with React Native, TypeScript, navigation, and state management",
+          "Created reusable screen, form, and navigation patterns, cutting repetitive UI work by ~25%",
+          "Added Jest + SonarCloud quality gates to the CI pipeline, reducing recurring regressions by ~20%",
+          "Improved app startup and render performance by ~20% on high-traffic fintech screens",
         ],
         impact:
-          "Reduced production defects by 30% and improved app performance for millions of OXXO customers.",
+          "Consumer fintech app (iOS/Android) for digital accounts, transfers, and payments used by millions in Mexico.",
       },
       {
         id: "exp-3",
-        company: "iBUILD Global, Inc",
-        role: "Frontend Developer",
+        company: "iBUILD Global, Inc.",
+        role: "Frontend Engineer · React",
         startDate: "2022-09",
         endDate: "2023-07",
         technologies: [
           "React",
-          "React Native",
           "TypeScript",
-          "Tailwind CSS",
+          "REST APIs",
+          "React Testing Library",
           "Axios",
-          "Firebase",
         ],
         achievements: [
-          "Developed and optimized web and mobile features for iBUILD's construction management platform using React and React Native",
-          "Designed and implemented reusable UI components and scalable architecture, accelerating development cycles by 20% and reducing maintenance costs",
-          "Integrated third-party APIs (payments, project tracking) and collaborated with cross-functional teams to align features with real user needs",
-          "Ensured cross-platform performance and code quality through testing, responsive design, and continuous code reviews",
+          "Architected modular React features for projects, contractors, and milestones, reducing cross-module coupling",
+          "Integrated project-management and digital-payment REST APIs across 15+ workflows with robust loading and error states",
+          "Introduced React Testing Library and peer reviews, reducing recurring frontend defects",
         ],
         impact:
-          "20% faster development cycles through reusable component architecture and cross-platform optimization.",
+          "Construction-tech platform connecting homeowners, contractors, and suppliers with milestone-based digital payments.",
+      },
+      {
+        id: "exp-4",
+        company: "Cotemar, S.A. de C.V.",
+        role: "Frontend Engineer · React Native",
+        startDate: "2021-07",
+        endDate: "2022-09",
+        technologies: [
+          "React Native",
+          "TypeScript",
+          "REST APIs",
+          "Design Tokens",
+        ],
+        achievements: [
+          "Built authentication, payroll, roll-call, and appointment features with TypeScript validation and REST integration",
+          "Maintained shared components and design tokens for Rewards, notifications, and vessel/port information modules",
+          "Optimized list and image rendering for smooth performance on mid-range field devices",
+        ],
+        impact:
+          "Mobile app (iOS/Android) for employees and suppliers of an offshore oil & gas services company.",
       },
     ],
   },
@@ -242,7 +264,7 @@ export const en: Dictionary = {
         id: "ach-1",
         title: "Senior Mobile Development Course",
         description:
-          "Advanced bootcamp focused on React Native, TypeScript, performance optimization, CI/CD pipelines, security protocols, and native plugin integration.",
+          "Advanced program (Sep–Nov 2024) on React Native, TypeScript, architecture, performance optimization, CI/CD, and security.",
         type: "certification",
         year: 2024,
         link: "https://www.ironhack.com",
@@ -251,7 +273,7 @@ export const en: Dictionary = {
         id: "ach-2",
         title: "React Native Accelerator Program",
         description:
-          "Intensive bootcamp covering React Native, TypeScript, testing with Jest, SOLID principles, UX/UI, and scalable project architecture.",
+          "Intensive program (Jul–Oct 2023) covering React Native, TypeScript, testing with Jest, Git/GitFlow, SOLID principles, and scalable architecture.",
         type: "certification",
         year: 2023,
         link: "https://www.ironhack.com",
@@ -263,30 +285,31 @@ export const en: Dictionary = {
     subtitle: "Technologies and areas I'm exploring",
     items: [
       {
-        name: "React Native Reanimated",
+        name: "AI Agents & MCP",
         description:
-          "High-performance animations and gesture handling for mobile",
+          "Agent workflows and Model Context Protocol integrations for developer tooling",
       },
       {
-        name: "System Design for Mobile",
+        name: "Next.js App Router & Server Components",
         description:
-          "Scalable architecture patterns for large-scale mobile applications",
+          "Server-first rendering, streaming, and caching patterns for fast web apps",
       },
       {
-        name: "Three.js / React Three Fiber",
-        description: "Interactive 3D graphics in the browser and React Native",
+        name: "Node.js + PostgreSQL APIs",
+        description:
+          "Typed backends and data modeling to own features end to end",
       },
       {
-        name: "Advanced State Machines",
+        name: "Frontend System Design",
         description:
-          "Complex state management with XState for predictable UI behavior",
+          "Scalable architecture for large web and mobile applications",
       },
     ],
   },
   contact: {
     title: "Contact",
     description:
-      "Looking for a frontend engineer with production experience in React and React Native? Let's talk.",
+      "Looking for a frontend engineer who ships web and mobile products end to end, with an AI-assisted workflow? Let's talk.",
     emailLabel: "Email",
     emailDesc: "Reply within 24h",
     githubLabel: "GitHub",

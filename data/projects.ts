@@ -3,69 +3,63 @@ import type { Project } from "@/domain/types";
 export const projectsData: Project[] = [
   {
     id: "plan2040",
-    name: "Plan 2040 CRM",
+    name: "Plan 2040 CRM App",
     description:
-      "CRM and mobile application for community operations management, serving 10,000+ active users with React and React Native.",
+      "CRM platform for large-scale community and client operations, built with React and TypeScript at Exagono Software.",
     problem:
-      "Large-scale community operations needed a unified platform to manage residents, services, and communications across multiple channels.",
+      "Large-scale community and client operations needed one platform to manage relationships, services, and follow-ups without duplicated work across teams.",
     solution:
-      "Built a cross-platform CRM with React for web and React Native for mobile, implementing scalable architecture with CI/CD pipelines and optimized API integrations.",
+      "Delivered React + TypeScript modules for client-relationship and community-operations workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
     result:
-      "30% improvement in delivery speed and code reliability. 25% reduction in load times and cross-platform issues. Adopted by 10,000+ active users.",
+      "A shared UI kit of 30+ components cut duplicated frontend work by ~25%. Data-sync and API client optimizations reduced unnecessary network requests by ~20%.",
     learnings: [
-      "Cross-platform apps require shared business logic with platform-specific UI optimization",
-      "CI/CD from day one prevents integration debt in large-scale projects",
-      "API synchronization strategies are critical for offline-first mobile experiences",
+      "A shared UI kit pays off only with clear ownership, docs, and review standards",
+      "Most perceived slowness came from redundant requests, not rendering",
+      "AI-assisted coding is fastest when paired with strict linting and code reviews",
     ],
     technologies: [
       "React",
-      "React Native",
       "TypeScript",
-      "Tailwind CSS",
-      "Redux Toolkit",
-      "Firebase",
+      "Design Systems",
+      "REST APIs",
+      "ESLint",
+      "Cursor / Claude Code",
     ],
     architecture:
-      "Monorepo with shared types and business logic, React web app, React Native mobile app, REST API integration layer.",
-    challenges: [
-      "Cross-platform performance consistency",
-      "Offline-first data synchronization",
-    ],
-    links: { github: "https://github.com/alberthermdev/plan2040" },
+      "React + TypeScript web app, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
+    challenges: ["Shared UI kit governance", "Data-sync efficiency"],
+    links: {},
     featured: true,
     year: 2025,
   },
   {
-    id: "spin-premia",
-    name: "OXXO Spin Premia",
+    id: "spin-oxxo",
+    name: "Spin by OXXO",
     description:
-      "Loyalty and rewards mobile app built with React Native and TypeScript within a scalable monorepo, serving millions of OXXO customers.",
+      "FEMSA's consumer fintech app (iOS/Android) for digital accounts, transfers, and payments, used by millions in Mexico.",
     problem:
-      "A large retail loyalty program needed a reliable, high-performance mobile app to handle millions of users with complex rewards logic and real-time transactions.",
+      "A high-traffic fintech app needed fast, reliable money-movement flows and releases that would not regress for millions of users.",
     solution:
-      "Developed core features using React Native and TypeScript in a monorepo architecture with CI/CD pipelines (Bitrise), automated testing (Jest), and static analysis (SonarCloud).",
+      "Shipped account, transfer, and payment flows with React Native and TypeScript, built reusable screen, form, and navigation patterns, and added quality gates to CI.",
     result:
-      "30% reduction in production defects. Improved rendering efficiency and startup time through optimized state management and asset loading.",
+      "~25% less repetitive UI work through reusable patterns, ~20% fewer recurring regressions with Jest + SonarCloud gates, and ~20% faster startup and rendering on high-traffic screens.",
     learnings: [
-      "Monorepo architecture enables code sharing but requires strict boundaries and tooling",
-      "Static analysis and automated testing are essential for maintaining quality at scale",
-      "Startup time optimization in React Native requires profiling native and JS layers",
+      "Quality gates in CI are cheaper than hot-fixes in fintech",
+      "Startup performance needs profiling of both the JS and native layers",
+      "Reusable form and navigation patterns keep large teams consistent",
     ],
     technologies: [
       "React Native",
       "TypeScript",
-      "Redux Toolkit",
       "Jest",
-      "Bitrise",
       "SonarCloud",
+      "Bitrise",
+      "Monorepo",
     ],
     architecture:
-      "Monorepo with shared packages, React Native app, Bitrise CI/CD, SonarCloud static analysis, REST API integration.",
-    challenges: [
-      "Performance optimization for millions of users",
-      "Complex rewards logic with real-time transactions",
-    ],
-    links: { github: "https://github.com/alberthermdev/spin-premia" },
+      "Modular React Native monorepo, typed navigation and state management, Bitrise CI with Jest and SonarCloud quality gates, REST API integration.",
+    challenges: ["Release quality at scale", "Startup performance"],
+    links: {},
     featured: true,
     year: 2024,
   },
@@ -73,33 +67,29 @@ export const projectsData: Project[] = [
     id: "ibuild-platform",
     name: "iBUILD Platform",
     description:
-      "Construction management platform with web and mobile interfaces for project tracking, payments, and team collaboration.",
+      "Construction-tech platform connecting homeowners, contractors, and suppliers with milestone-based digital payments.",
     problem:
-      "Construction teams lacked a unified platform to manage projects, track progress, process payments, and communicate across roles.",
+      "Construction projects needed one place to track progress, coordinate contractors, and release payments only when milestones were verified.",
     solution:
-      "Designed and built reusable UI components and a scalable architecture for both web and mobile, integrating third-party APIs for payments and project tracking.",
+      "Architected modular React features for projects, contractors, and milestones, and integrated project-management and digital-payment REST APIs.",
     result:
-      "20% faster development cycles and reduced maintenance costs through reusable component architecture. Cross-platform performance ensured with testing and code reviews.",
+      "15+ web workflows integrated with robust loading and error states, lower cross-module coupling, and fewer recurring defects after introducing React Testing Library and peer reviews.",
     learnings: [
-      "Reusable component libraries accelerate development but require consistent governance",
-      "Third-party API integration needs robust error handling and retry strategies",
-      "Cross-platform consistency demands disciplined testing on both platforms",
+      "Payment flows need explicit loading, error, and retry states everywhere",
+      "Module boundaries matter more than folder structure",
+      "Testing user behavior beats testing implementation details",
     ],
     technologies: [
       "React",
-      "React Native",
       "TypeScript",
-      "Tailwind CSS",
+      "REST APIs",
+      "React Testing Library",
       "Axios",
-      "Firebase",
     ],
     architecture:
-      "Shared component library, React web dashboard, React Native mobile app, REST/third-party API integration layer.",
-    challenges: [
-      "Third-party API reliability and error handling",
-      "Cross-platform UI consistency",
-    ],
-    links: { github: "https://github.com/alberthermdev/ibuild-platform" },
+      "Modular React web app, reusable dashboard, form, and workflow components, REST integration layer for projects and payments.",
+    challenges: ["Payment flow reliability", "Module boundaries"],
+    links: {},
     featured: false,
     year: 2023,
   },
