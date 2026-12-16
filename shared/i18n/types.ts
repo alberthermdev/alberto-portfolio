@@ -18,6 +18,7 @@ export interface Dictionary {
     linkedin: string;
     viewProjects: string;
     downloadCV: string;
+    contactCta: string;
   };
   about: {
     title: string;
@@ -67,6 +68,7 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     present: string;
+    viewResume: string;
     items: {
       id: string;
       company: string;

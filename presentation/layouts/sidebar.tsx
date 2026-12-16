@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Download, Mail } from "lucide-react";
+import { ArrowDownRight, Download } from "lucide-react";
 import { useLocale } from "@/shared/i18n";
 import {
   GITHUB_AVATAR_URL,
@@ -13,10 +13,13 @@ import {
 import { StatusBadge } from "@/presentation/components/ui/badge";
 import { LocaleSwitcher } from "@/presentation/components/ui/locale-switcher";
 import { ThemeToggle } from "@/presentation/components/ui/theme-toggle";
+import { LinkedInIcon } from "@/presentation/components/ui/brand-icons";
 import {
-  GitHubIcon,
-  LinkedInIcon,
-} from "@/presentation/components/ui/brand-icons";
+  SimpleIconSvg,
+  siGithub,
+  siGmail,
+} from "@/presentation/components/ui/tech-icon";
+import { Button } from "@/presentation/components/ui/button";
 import { LiveClock } from "@/presentation/components/ui/live-clock";
 import { revealSpring } from "@/presentation/components/motion/reveal";
 import { useActiveSection } from "@/presentation/hooks/useActiveSection";
@@ -104,6 +107,22 @@ export function Sidebar() {
         <Appear index={4}>
           <StatusBadge className="mt-6">{t.hero.status}</StatusBadge>
         </Appear>
+        <Appear index={5} className="mt-7 flex flex-wrap gap-3">
+          <Button
+            href={RESUME_URL[locale]}
+            download
+            icon={<Download size={16} />}
+          >
+            {t.hero.downloadCV}
+          </Button>
+          <Button
+            variant="secondary"
+            href="#contact"
+            icon={<ArrowDownRight size={16} />}
+          >
+            {t.hero.contactCta}
+          </Button>
+        </Appear>
 
         <nav
           aria-label={locale === "es" ? "Secciones" : "Sections"}
@@ -167,7 +186,7 @@ export function Sidebar() {
           title="GitHub"
           className="text-muted transition-colors hover:text-ink"
         >
-          <GitHubIcon className="size-5" />
+          <SimpleIconSvg icon={siGithub} className="size-5" />
         </a>
         <a
           href={SOCIAL_LINKS.linkedin}
@@ -185,15 +204,7 @@ export function Sidebar() {
           title={SOCIAL_LINKS.email}
           className="text-muted transition-colors hover:text-ink"
         >
-          <Mail className="size-5" aria-hidden />
-        </a>
-        <a
-          href={RESUME_URL[locale]}
-          download
-          className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-        >
-          <Download className="size-4" aria-hidden />
-          {t.hero.downloadCV}
+          <SimpleIconSvg icon={siGmail} className="size-5" />
         </a>
       </Appear>
     </header>
