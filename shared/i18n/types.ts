@@ -21,7 +21,10 @@ export interface Dictionary {
   };
   about: {
     title: string;
+    statement: string;
     paragraphs: [string, string, string];
+    facts: { value: string; label: string }[];
+    photoHint: string;
   };
   skills: {
     title: string;
@@ -32,6 +35,8 @@ export interface Dictionary {
       ai: string;
       tools: string;
     };
+    legendCore: string;
+    legendOther: string;
   };
   projects: {
     title: string;
@@ -41,6 +46,8 @@ export interface Dictionary {
     result: string;
     architecture: string;
     learnings: string;
+    viewCase: string;
+    closeCase: string;
     items: {
       id: string;
       name: string;
@@ -91,6 +98,7 @@ export interface Dictionary {
   };
   contact: {
     title: string;
+    headline: string;
     description: string;
     emailLabel: string;
     emailDesc: string;
@@ -98,6 +106,9 @@ export interface Dictionary {
     githubDesc: string;
     linkedinLabel: string;
     linkedinDesc: string;
+    copyEmail: string;
+    copied: string;
+    writeEmail: string;
   };
   footer: {
     copyright: string;

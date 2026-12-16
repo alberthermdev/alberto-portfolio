@@ -2,8 +2,8 @@ import type { NavLink } from "@/shared/types";
 
 export const SITE = {
   name: "Alberto Hermosillo",
-  url: "https://alberto-hermosillo.dev",
-  description: "Frontend Software Engineer & Mobile Developer",
+  url: "https://alberto-portfolio-liard.vercel.app",
+  description: "Senior Frontend Engineer · Web & Mobile",
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
@@ -16,5 +16,13 @@ export const NAV_LINKS: NavLink[] = [
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/alberthermdev",
-  linkedin: "https://linkedin.com/in/alberto-hermosillo",
+  linkedin: "https://www.linkedin.com/in/alberto-hermosillo",
+  email: "alberto.hermosillo.dev@gmail.com",
 } as const;
+
+export const RESUME_URL = {
+  en: "/resume.pdf",
+  es: "/resume-es.pdf",
+} as const;
+
+export { GITHUB_AVATAR_URL } from "./avatar";

@@ -2,14 +2,17 @@ import { cn } from "@/shared/utils/cn";
 
 interface TagProps {
   children: string;
+  /** "core" marks tools used daily. */
+  tone?: "core" | "default";
   className?: string;
 }
 
-export function Tag({ children, className }: TagProps) {
+export function Tag({ children, tone = "default", className }: TagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md bg-neutral-800/60 px-2 py-0.5 text-xs font-medium text-neutral-300",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs leading-5",
+        tone === "core" ? "bg-band text-ink" : "border border-line text-muted",
         className,
       )}
     >

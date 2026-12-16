@@ -1,25 +1,34 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLocale } from "@/shared/i18n";
+import { Reveal } from "@/presentation/components/motion/reveal";
 import { Section } from "@/presentation/components/ui/section";
 
 export function About() {
   const { t } = useLocale();
 
   return (
-    <Section id="about" title={t.about.title} ambient="about">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5, ease: "easeOut" as const }}
-        className="max-w-3xl space-y-6 text-base leading-relaxed text-neutral-400"
-      >
+    <Section id="about" title={t.about.title}>
+      <div className="space-y-4">
         {t.about.paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
+          <Reveal as="p" key={p} delay={i * 0.08}>
+            {p}
+          </Reveal>
         ))}
-      </motion.div>
+      </div>
+      <Reveal delay={0.15}>
+        <dl className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
+          {t.about.facts.map((fact) => (
+            <div key={fact.label} className="bg-card p-4">
+              <dt className="sr-only">{fact.label}</dt>
+              <dd>
+                <span className="block font-bold text-ink">{fact.value}</span>
+                <span className="text-xs text-muted">{fact.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </Section>
   );
 }

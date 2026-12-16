@@ -1,115 +1,84 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLocale } from "@/shared/i18n";
+import { RESUME_URL } from "@/shared/constants";
+import { Reveal } from "@/presentation/components/motion/reveal";
 import { Section } from "@/presentation/components/ui/section";
 import { Tag } from "@/presentation/components/ui/tag";
-import { cn } from "@/shared/utils/cn";
 
-function formatDate(date: string, locale: string) {
-  const [year, month] = date.split("-");
-  const months =
-    locale === "en"
-      ? [
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May",
-          "Jun",
-          "Jul",
-          "Aug",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dec",
-        ]
-      : [
-          "Ene",
-          "Feb",
-          "Mar",
-          "Abr",
-          "May",
-          "Jun",
-          "Jul",
-          "Ago",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dic",
-        ];
-  return `${months[Number.parseInt(month) - 1]} ${year}`;
+function formatMonth(date: string, locale: string) {
+  const [year, month] = date.split("-").map(Number);
+  const label = new Intl.DateTimeFormat(locale === "es" ? "es-MX" : "en-US", {
+    month: "short",
+    year: "numeric",
+  }).format(new Date(year, month - 1, 1));
+  const clean = label.replace(".", "");
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
 }
 
 export function Experience() {
   const { t, locale } = useLocale();
 
   return (
-    <Section
-      id="experience"
-      title={t.experience.title}
-      subtitle={t.experience.subtitle}
-      ambient="experience"
-    >
-      <div className="relative">
-        <div className="absolute left-[7px] top-2 h-[calc(100%-2rem)] w-px bg-neutral-800" />
-
-        <div className="space-y-12">
-          {t.experience.items.map((exp, idx) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="relative pl-8"
-            >
-              <div
-                className={cn(
-                  "absolute left-0 top-2 size-[15px] rounded-full border-2 bg-neutral-950",
-                  idx === 0 ? "border-blue-500" : "border-neutral-700",
-                )}
-              />
-
-              <div className="space-y-4">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h3 className="text-lg font-semibold text-neutral-100">
-                      {exp.role}
-                    </h3>
-                    <p className="text-sm text-neutral-400">{exp.company}</p>
-                  </div>
-                  <span className="text-sm text-neutral-500">
-                    {formatDate(exp.startDate, locale)} &mdash;{" "}
-                    {exp.endDate
-                      ? formatDate(exp.endDate, locale)
-                      : t.experience.present}
-                  </span>
-                </div>
-
-                <ul className="space-y-2">
-                  {exp.achievements.map((ach, i) => (
-                    <li key={i} className="flex gap-3 text-sm text-neutral-400">
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-neutral-700" />
-                      {ach}
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="rounded-lg border border-neutral-800 bg-neutral-900/20 p-3 text-sm text-blue-400/70">
-                  {exp.impact}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <Section id="experience" title={t.experience.title}>
+      <ol className="group/list space-y-3">
+        {t.experience.items.map((exp, i) => (
+          <Reveal
+            as="li"
+            delay={i * 0.06}
+            key={exp.id}
+            className="relative grid gap-2 rounded-lg p-0 transition-[opacity,background-color] duration-200 sm:grid-cols-[9.5rem_1fr] sm:gap-6 lg:p-5 lg:group-hover/list:opacity-50 lg:hover:!opacity-100 lg:hover:bg-card lg:hover:shadow-[0_0_0_1px_var(--line),0_8px_24px_-12px_rgb(17_17_17/0.12)]"
+          >
+            <p className="pt-0.5 text-xs font-medium tracking-wide text-muted tabular-nums">
+              <time dateTime={exp.startDate}>
+                {formatMonth(exp.startDate, locale)}
+              </time>
+              {" — "}
+              {exp.endDate ? (
+                <time dateTime={exp.endDate}>
+                  {formatMonth(exp.endDate, locale)}
+                </time>
+              ) : (
+                t.experience.present
+              )}
+            </p>
+            <div className="pb-8 lg:pb-0">
+              <h3 className="font-semibold leading-snug">
+                {exp.company}
+                <span className="block text-sm font-normal text-muted">
+                  {exp.role}
+                </span>
+              </h3>
+              <p className="mt-3 text-sm text-ink">{exp.impact}</p>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {exp.achievements.map((a) => (
+                  <li key={a} className="flex gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-[0.7em] h-px w-2.5 shrink-0 bg-muted"
+                    />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+                {exp.technologies.map((tech) => (
+                  <li key={tech}>
+                    <Tag tone="core">{tech}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+      <a
+        href={RESUME_URL[locale]}
+        download
+        className="link mt-10 inline-block font-semibold lg:ml-5"
+      >
+        {t.hero.downloadCV}
+      </a>
     </Section>
   );
 }

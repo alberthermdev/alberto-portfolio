@@ -5,7 +5,7 @@ export const experienceData: Experience[] = [
     id: "exp-1",
     company: "Exagono Software",
     role: "Frontend Engineer · React · TypeScript",
-    startDate: "2025-01",
+    startDate: "2025-06",
     endDate: null,
     technologies: [
       "React",
@@ -30,7 +30,7 @@ export const experienceData: Experience[] = [
     company: "Spin by OXXO (FEMSA)",
     role: "Frontend Engineer · React Native",
     startDate: "2023-07",
-    endDate: "2024-12",
+    endDate: "2025-05",
     technologies: [
       "React Native",
       "TypeScript",

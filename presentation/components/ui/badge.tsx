@@ -1,30 +1,24 @@
 import { cn } from "@/shared/utils/cn";
 
-interface BadgeProps {
-  children: string;
-  variant?: "default" | "outline" | "brand";
-  className?: string;
-}
-
-export function Badge({
+/** Availability line with a softly pulsing "live" dot. */
+export function StatusBadge({
   children,
-  variant = "default",
   className,
-}: BadgeProps) {
-  const variants = {
-    default: "bg-neutral-800/50 text-neutral-300 border border-neutral-700/50",
-    outline: "text-neutral-400 border border-neutral-800",
-    brand: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
-  };
-
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-        variants[variant],
+        "inline-flex items-center gap-2 text-sm text-ink-soft",
         className,
       )}
     >
+      <span aria-hidden className="relative flex size-2">
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-50 motion-reduce:animate-none" />
+        <span className="relative inline-flex size-2 rounded-full bg-signal" />
+      </span>
       {children}
     </span>
   );
