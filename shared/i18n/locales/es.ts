@@ -94,11 +94,11 @@ export const es: Dictionary = {
         id: "plan2040",
         name: "Plan 2040 CRM App",
         description:
-          "Plataforma CRM para operaciones comunitarias y de clientes a gran escala, construida con React y TypeScript en Exagono Software.",
+          "Plataforma web y app móvil en React Native para operaciones comunitarias y de clientes a gran escala, en Exagono Software.",
         problem:
           "Las operaciones comunitarias y de clientes a gran escala necesitaban una sola plataforma para gestionar relaciones, servicios y seguimientos sin duplicar trabajo entre equipos.",
         solution:
-          "Desarrollé módulos React + TypeScript para flujos de relación con clientes y operación comunitaria, respaldados por un UI kit compartido y una capa de API y sincronización de datos más robusta.",
+          "Desarrollé módulos en React (web) y React Native (móvil) con TypeScript para flujos de clientes y comunidad, respaldados por un UI kit compartido y una capa de API y sincronización de datos más robusta.",
         result:
           "Un UI kit compartido de 30+ componentes redujo ~25% el trabajo frontend duplicado. Las optimizaciones de sincronización y del cliente API redujeron ~20% las peticiones de red innecesarias.",
         learnings: [
@@ -108,14 +108,14 @@ export const es: Dictionary = {
         ],
         technologies: [
           "React",
+          "React Native",
           "TypeScript",
           "Design Systems",
           "REST APIs",
-          "ESLint",
           "Cursor / Claude Code",
         ],
         architecture:
-          "App web en React + TypeScript, biblioteca de componentes compartida (UI kit), capa de cliente API tipada, estándares de ESLint y code review, flujo de desarrollo asistido por IA.",
+          "App web en React y app móvil en React Native con TypeScript, biblioteca de componentes compartida (UI kit), capa de cliente API tipada, estándares de ESLint y code review, flujo de desarrollo asistido por IA.",
         links: {},
         featured: true,
         year: 2025,
@@ -190,25 +190,25 @@ export const es: Dictionary = {
       {
         id: "exp-1",
         company: "Exagono Software",
-        role: "Ingeniero Frontend · React · TypeScript",
+        role: "Ingeniero Frontend · React · React Native",
         startDate: "2025-06",
         endDate: null,
         technologies: [
           "React",
+          "React Native",
           "TypeScript",
           "Design Systems",
           "REST APIs",
-          "ESLint",
           "Cursor / Claude Code",
         ],
         achievements: [
-          "Desarrollé módulos React + TypeScript para flujos de relación con clientes y operación comunitaria en Plan 2040 CRM App",
-          "Construí un UI kit compartido de 30+ componentes reutilizables, reduciendo ~25% el trabajo frontend duplicado",
+          "Desarrollé 10+ módulos en React y React Native con TypeScript para flujos de clientes y comunidad en web y móvil",
+          "Construí un UI kit compartido de 30+ componentes reutilizables, reduciendo ~25% el trabajo duplicado en web y móvil",
           "Optimicé la sincronización de datos y la capa de cliente API, reduciendo ~20% las peticiones de red innecesarias",
           "Adopté desarrollo asistido por IA (Cursor, Claude Code, Codex) para acelerar refactors y escritura de pruebas",
         ],
         impact:
-          "Plan 2040 CRM App — plataforma CRM para operaciones comunitarias y de clientes a gran escala.",
+          "Plan 2040 CRM App — plataforma web y app móvil en React Native para operaciones comunitarias y de clientes a gran escala.",
       },
       {
         id: "exp-2",

@@ -5,11 +5,11 @@ export const projectsData: Project[] = [
     id: "plan2040",
     name: "Plan 2040 CRM App",
     description:
-      "CRM platform for large-scale community and client operations, built with React and TypeScript at Exagono Software.",
+      "CRM web platform and React Native mobile app for large-scale community and client operations, at Exagono Software.",
     problem:
       "Large-scale community and client operations needed one platform to manage relationships, services, and follow-ups without duplicated work across teams.",
     solution:
-      "Delivered React + TypeScript modules for client-relationship and community-operations workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
+      "Delivered React (web) and React Native (mobile) modules in TypeScript for client and community workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
     result:
       "A shared UI kit of 30+ components cut duplicated frontend work by ~25%. Data-sync and API client optimizations reduced unnecessary network requests by ~20%.",
     learnings: [
@@ -19,14 +19,14 @@ export const projectsData: Project[] = [
     ],
     technologies: [
       "React",
+      "React Native",
       "TypeScript",
       "Design Systems",
       "REST APIs",
-      "ESLint",
       "Cursor / Claude Code",
     ],
     architecture:
-      "React + TypeScript web app, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
+      "React web app and React Native mobile app in TypeScript, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
     challenges: ["Shared UI kit governance", "Data-sync efficiency"],
     links: {},
     featured: true,

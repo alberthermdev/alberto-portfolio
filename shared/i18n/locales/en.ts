@@ -94,11 +94,11 @@ export const en: Dictionary = {
         id: "plan2040",
         name: "Plan 2040 CRM App",
         description:
-          "CRM platform for large-scale community and client operations, built with React and TypeScript at Exagono Software.",
+          "CRM web platform and React Native mobile app for large-scale community and client operations, at Exagono Software.",
         problem:
           "Large-scale community and client operations needed one platform to manage relationships, services, and follow-ups without duplicated work across teams.",
         solution:
-          "Delivered React + TypeScript modules for client-relationship and community-operations workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
+          "Delivered React (web) and React Native (mobile) modules in TypeScript for client and community workflows, backed by a shared UI kit and a hardened API and data-sync layer.",
         result:
           "A shared UI kit of 30+ components cut duplicated frontend work by ~25%. Data-sync and API client optimizations reduced unnecessary network requests by ~20%.",
         learnings: [
@@ -108,14 +108,14 @@ export const en: Dictionary = {
         ],
         technologies: [
           "React",
+          "React Native",
           "TypeScript",
           "Design Systems",
           "REST APIs",
-          "ESLint",
           "Cursor / Claude Code",
         ],
         architecture:
-          "React + TypeScript web app, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
+          "React web app and React Native mobile app in TypeScript, shared component library (UI kit), typed API client layer, ESLint and code-review standards, AI-assisted development workflow.",
         links: {},
         featured: true,
         year: 2025,
@@ -190,25 +190,25 @@ export const en: Dictionary = {
       {
         id: "exp-1",
         company: "Exagono Software",
-        role: "Frontend Engineer · React · TypeScript",
+        role: "Frontend Engineer · React · React Native",
         startDate: "2025-06",
         endDate: null,
         technologies: [
           "React",
+          "React Native",
           "TypeScript",
           "Design Systems",
           "REST APIs",
-          "ESLint",
           "Cursor / Claude Code",
         ],
         achievements: [
-          "Delivered React + TypeScript modules for client-relationship and community-operations workflows in Plan 2040 CRM App",
-          "Built a shared UI kit of 30+ reusable components, cutting duplicated frontend work by ~25%",
+          "Delivered 10+ React and React Native modules in TypeScript for client and community workflows on web and mobile",
+          "Built a shared UI kit of 30+ reusable components, cutting duplicated web and mobile work by ~25%",
           "Optimized data-sync and API client layers, reducing unnecessary network requests by ~20%",
           "Adopted AI-assisted development (Cursor, Claude Code, Codex) to speed up refactors and test writing",
         ],
         impact:
-          "Plan 2040 CRM App — CRM platform for large-scale community and client operations.",
+          "Plan 2040 CRM App — web platform and React Native mobile app for large-scale community and client operations.",
       },
       {
         id: "exp-2",

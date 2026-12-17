@@ -4,25 +4,25 @@ export const experienceData: Experience[] = [
   {
     id: "exp-1",
     company: "Exagono Software",
-    role: "Frontend Engineer · React · TypeScript",
+    role: "Frontend Engineer · React · React Native",
     startDate: "2025-06",
     endDate: null,
     technologies: [
       "React",
+      "React Native",
       "TypeScript",
       "Design Systems",
       "REST APIs",
-      "ESLint",
       "Cursor / Claude Code",
     ],
     achievements: [
-      "Delivered React + TypeScript modules for client-relationship and community-operations workflows in Plan 2040 CRM App",
-      "Built a shared UI kit of 30+ reusable components, cutting duplicated frontend work by ~25%",
+      "Delivered 10+ React and React Native modules in TypeScript for client and community workflows on web and mobile",
+      "Built a shared UI kit of 30+ reusable components, cutting duplicated web and mobile work by ~25%",
       "Optimized data-sync and API client layers, reducing unnecessary network requests by ~20%",
       "Adopted AI-assisted development (Cursor, Claude Code, Codex) to speed up refactors and test writing",
     ],
     impact:
-      "Plan 2040 CRM App — CRM platform for large-scale community and client operations.",
+      "Plan 2040 CRM App — web platform and React Native mobile app for large-scale community and client operations.",
     type: "work",
   },
   {
