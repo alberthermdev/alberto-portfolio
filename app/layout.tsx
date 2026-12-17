@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { LocaleProvider } from "@/shared/i18n";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider, themeInitScript } from "@/shared/theme";
 import { SITE } from "@/shared/constants";
 import "./globals.css";
@@ -73,6 +75,9 @@ export default function RootLayout({
       <body>
         <LocaleProvider>
           <ThemeProvider>{children}</ThemeProvider>
+          {/* Privacy-friendly visit metrics (no cookies) and Core Web Vitals */}
+          <Analytics />
+          <SpeedInsights />
         </LocaleProvider>
       </body>
     </html>
